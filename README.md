@@ -1,53 +1,85 @@
-﻿📝 TodoList — Gerenciador de Tarefas em C#
-Aplicação de console desenvolvida em C# como projeto de aprendizado, cobrindo os fundamentos de orientação a objetos e manipulação de coleções em .NET.
+﻿# 📝 TodoList v2.0 — Web API com SQLite
 
-💡 Sobre o projeto
-O TodoList é um gerenciador de tarefas que roda no terminal. O usuário pode adicionar, listar, completar e remover tarefas através de um menu interativo.
-Este projeto foi desenvolvido como base de aprendizado antes de evoluir para uma versão com banco de dados e API REST — etapas planejadas nas próximas versões.
+Evolução do projeto TodoList, agora como uma **API REST** desenvolvida com ASP.NET Core, Entity Framework Core e SQLite.
 
-⚙️ Funcionalidades
+> 👉 Versão anterior (console app): branch `main`
 
-✅ Adicionar tarefa
-📋 Listar todas as tarefas com ID e estado
-✔️ Marcar tarefa como concluída
-🗑️ Remover tarefa por ID
+## 💡 Sobre o projeto
 
+API REST para gerenciamento de tarefas com persistência em banco de dados SQLite. Documentação interativa disponível via Swagger.
 
-🛠️ Tecnologias utilizadas
+## ⚙️ Funcionalidades
 
-C#
-.NET 10
-Console Application
+- ✅ Criar tarefa
+- 📋 Listar todas as tarefas
+- 🔍 Buscar tarefa por ID
+- ✔️ Marcar tarefa como concluída
+- 🗑️ Remover tarefa por ID
 
+## 🛠️ Tecnologias utilizadas
 
-🏗️ Estrutura do projeto
+- C# / .NET 10
+- ASP.NET Core Web API
+- Entity Framework Core 10
+- SQLite
+- Swagger (Swashbuckle)
+
+## 🏗️ Estrutura do projeto
 TodoList/
-├── Tarefa.cs          # Modelo da tarefa com ID automático
-├── TarefaService.cs   # Lógica de negócio (CRUD em memória)
-└── Program.cs         # Menu interativo no terminal
+├── Controllers/
+│   └── TarefaController.cs   # Endpoints HTTP
+├── Data/
+│   └── AppDbContext.cs        # Contexto do EF Core
+├── DTOs/
+│   └── TarefaDto.cs           # Objetos de entrada/saída
+├── Models/
+│   └── Tarefa.cs              # Modelo da entidade
+├── Services/
+│   └── TarefaService.cs       # Lógica de negócio
+└── Program.cs                 # Configuração da aplicação
 
-▶️ Como rodar
-Pré-requisitos: .NET 10 SDK instalado.
-bash# Clone o repositório
-git clone https://github.com/ganhodev/todo-list-csharp.git
+## 🔗 Endpoints
 
-# Entre na pasta
-cd todo-list-csharp
+| Método | Rota | Descrição |
+|--------|------|-----------|
+| GET | `/api/tarefa` | Lista todas as tarefas |
+| GET | `/api/tarefa/{id}` | Busca tarefa por ID |
+| POST | `/api/tarefa` | Cria nova tarefa |
+| PATCH | `/api/tarefa/{id}/completar` | Marca como concluída |
+| DELETE | `/api/tarefa/{id}` | Remove tarefa |
 
-# Rode o projeto
+## 📸 Swagger
+
+![Swagger](imagens/swagger.png)
+
+## ▶️ Como rodar
+
+**Pré-requisitos:** .NET 10 SDK instalado.
+
+```bash
+git clone https://github.com/ganhodev/ToDo-List-Csharp.git
+cd ToDo-List-Csharp
+git checkout v2-api-sqlite
 dotnet run
+```
 
-📚 O que aprendi neste projeto
+Acesse a documentação em: `http://localhost:{porta}/swagger`
 
-Modelagem de classes com propriedades e construtores
-Variáveis estáticas para geração automática de ID
-Manipulação de List<T> com os métodos Add, Remove e foreach
-Separação de responsabilidades entre modelo, serviço e entrada do usuário
-Estruturas de controle: switch, do/while, if/else
+## 📚 O que aprendi neste projeto
 
+- ASP.NET Core Web API com controllers e rotas HTTP
+- Entity Framework Core com SQLite e migrations
+- Injeção de dependência com lifetimes (Scoped)
+- DTOs para separar modelo interno da API
+- Padrão async/await em operações de banco de dados
+- Documentação de API com Swagger
 
-🔜 Próximas versões
-VersãoDescriçãov2.0Persistência com banco de dados usando Entity Framework Corev3.0API REST com ASP.NET Core e Swagger
+## 🔜 Próximas versões
 
-👨‍💻 Autor
+| Versão | Descrição |
+|--------|-----------|
+| v3.0 | Frontend com HTML/CSS/JS consumindo a API |
+
+## 👨‍💻 Autor
+
 Desenvolvido como parte da jornada de aprendizado em .NET — rumo ao projeto Zona Vermelha.
