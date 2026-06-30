@@ -1,28 +1,34 @@
-﻿# 📝 TodoList v2.0 — Web API com SQLite
+﻿# 📝 TodoList v3.0 — Frontend + API
 
-Evolução do projeto TodoList, agora como uma **API REST** desenvolvida com ASP.NET Core, Entity Framework Core e SQLite.
+Evolução do projeto TodoList, agora com uma **interface web completa** consumindo a API REST construída na v2.
 
-> 👉 Versão anterior (console app): branch `main`
+> 👉 Versão anterior (API sem frontend): branch `v2-api-sqlite`
+> 👉 Versão original (console app): branch `main`
 
 ## 💡 Sobre o projeto
 
-API REST para gerenciamento de tarefas com persistência em banco de dados SQLite. Documentação interativa disponível via Swagger.
+Aplicação full stack simples para gerenciamento de tarefas. O frontend (HTML, CSS e JavaScript puro) é servido pela própria API ASP.NET Core e consome os endpoints via `fetch`.
 
 ## ⚙️ Funcionalidades
 
 - ✅ Criar tarefa
 - 📋 Listar todas as tarefas
-- 🔍 Buscar tarefa por ID
 - ✔️ Marcar tarefa como concluída
-- 🗑️ Remover tarefa por ID
+- 🗑️ Remover tarefa
 
 ## 🛠️ Tecnologias utilizadas
 
+**Backend**
 - C# / .NET 10
 - ASP.NET Core Web API
 - Entity Framework Core 10
 - SQLite
 - Swagger (Swashbuckle)
+
+**Frontend**
+- HTML5
+- CSS3
+- JavaScript (Fetch API)
 
 ## 🏗️ Estrutura do projeto
 TodoList/
@@ -36,9 +42,15 @@ TodoList/
 │   └── Tarefa.cs              # Modelo da entidade
 ├── Services/
 │   └── TarefaService.cs       # Lógica de negócio
-└── Program.cs                 # Configuração da aplicação
+├── wwwroot/
+│   ├── index.html              # Página principal
+│   ├── css/
+│   │   └── style.css           # Estilos da aplicação
+│   └── js/
+│       └── app.js              # Lógica de consumo da API
+└── Program.cs                  # Configuração da aplicação
 
-## 🔗 Endpoints
+## 🔗 Endpoints da API
 
 | Método | Rota | Descrição |
 |--------|------|-----------|
@@ -48,8 +60,12 @@ TodoList/
 | PATCH | `/api/tarefa/{id}/completar` | Marca como concluída |
 | DELETE | `/api/tarefa/{id}` | Remove tarefa |
 
-## 📸 Swagger
+## 📸 Demonstração
 
+**Frontend**
+![Frontend](imagens/frontend.png)
+
+**Swagger**
 ![Swagger](imagens/swagger.png)
 
 ## ▶️ Como rodar
@@ -59,27 +75,29 @@ TodoList/
 ```bash
 git clone https://github.com/ganhodev/ToDo-List-Csharp.git
 cd ToDo-List-Csharp
-git checkout v2-api-sqlite
+git checkout v3-frontend
 dotnet run
 ```
 
-Acesse a documentação em: `http://localhost:55044/swagger`
+Acesse a aplicação em: `http://localhost:55044/index.html`
+Acesse a documentação da API em: `http://localhost:55044/swagger`
 
 ## 📚 O que aprendi neste projeto
 
-- ASP.NET Core Web API com controllers e rotas HTTP
-- Entity Framework Core com SQLite e migrations
-- Injeção de dependência com lifetimes (Scoped)
-- DTOs para separar modelo interno da API
-- Padrão async/await em operações de banco de dados
-- Documentação de API com Swagger
+- Servir arquivos estáticos (HTML, CSS, JS) via `wwwroot` no ASP.NET Core
+- Consumo de API REST com JavaScript (`fetch`, `async/await`)
+- Manipulação dinâmica do DOM
+- Integração completa entre frontend e backend
+- Fluxo de requisições HTTP (GET, POST, PATCH, DELETE) do lado do cliente
 
-## 🔜 Próximas versões
+## 🔜 Próximos passos
 
-| Versão | Descrição |
-|--------|-----------|
-| v3.0 | Frontend com HTML/CSS/JS consumindo a API |
+| Ideia | Descrição |
+|-------|-----------|
+| Validações | Adicionar mensagens de erro mais claras no frontend |
+| Autenticação | Implementar login de usuário |
+| Deploy | Publicar a aplicação em um serviço de hospedagem gratuito |
 
 ## 👨‍💻 Autor
 
-Desenvolvido como parte da jornada de aprendizado em .NET — rumo ao projeto Zona Vermelha.
+Desenvolvido como parte da jornada de aprendizado em .NET e construção do projeto Zona Vermelha.
