@@ -63,7 +63,7 @@ git checkout v2-api-sqlite
 dotnet run
 ```
 
-Acesse a documentação em: `http://localhost:{porta}/swagger`
+Acesse a documentação em: `http://localhost:55044/swagger`
 
 ## 📚 O que aprendi neste projeto
 
