@@ -10,11 +10,12 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddScoped<TarefaService>();
 builder.Services.AddControllers();
 
-builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
+
+app.UseStaticFiles();
 
 app.UseSwagger();
 app.UseSwaggerUI();
